@@ -1,0 +1,86 @@
+=== Syntax Errors ===
+No syntax errors found.
+=====================
+
+=== Parse Tree ===
+Function
+  Begin
+  Descriptions
+    Descr
+      VarList
+        Id [a]
+        Id [b]
+        Id [c]
+  Operators
+    Op
+      Id [a]
+      Expr
+        SimpleExpr
+          INT_NUM [10]
+    Op
+      Id [b]
+      Expr
+        SimpleExpr
+          INT_NUM [20]
+    Op
+      Id [c]
+      Expr
+        SimpleExpr
+          SimpleExpr
+            Id [a]
+          ExprTail [+]
+            SimpleExpr
+              Id [b]
+        ExprTail [-]
+          SimpleExpr
+            INT_NUM [5]
+    Op
+      Operators
+        Op
+          Id [a]
+          Expr
+            SimpleExpr
+              Id [a]
+            ExprTail [+]
+              SimpleExpr
+                INT_NUM [1]
+        Op
+          Id [b]
+          Expr
+            SimpleExpr
+              Id [b]
+            ExprTail [-]
+              SimpleExpr
+                INT_NUM [2]
+      Condition [<]
+        Expr
+          SimpleExpr
+            Id [a]
+        Expr
+          SimpleExpr
+            Id [b]
+  End
+    Id [c]
+==================
+
+=== Lexical Errors ===
+No lexical errors found.
+
+=== Semantic Errors ===
+No semantic errors found.
+=======================
+
+=== Postfix Notation (RPN) ===
+a int DECL
+b int DECL
+c int DECL
+a 10 = 
+b 20 = 
+c a b + 5 - = 
+L1:
+a a 1 + = 
+b b 2 - = 
+a b < 
+L1 BT
+c RETURN
+==============================
